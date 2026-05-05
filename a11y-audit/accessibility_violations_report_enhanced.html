@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Violations Report - Complete</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1600px; margin: 0 auto; }
+    header { 
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    h1 { 
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .stats-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+      gap: 15px; 
+      margin-top: 25px;
+    }
+    .stat-card { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .stat-value { 
+      font-size: 32px; 
+      font-weight: bold; 
+      margin-bottom: 5px;
+    }
+    .stat-label { 
+      font-size: 12px;
+      opacity: 0.95;
+    }
+    .main-content { margin-bottom: 40px; }
+    
+    .page-section {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .page-header {
+      padding: 25px;
+      background: linear-gradient(to right, #f5f7fa, #fff);
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    
+    .page-url {
+      flex: 1;
+    }
+    
+    .page-title {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .page-url-text {
+      font-size: 15px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      word-break: break-all;
+      color: #333;
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 4px;
+      border-left: 3px solid #667eea;
+    }
+    
+    .page-badge {
+      background: #ff6b6b;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    
+    .violations-container {
+      padding: 25px;
+    }
+    
+    .violation-entry {
+      margin-bottom: 25px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border-left: 4px solid #ddd;
+    }
+    
+    .violation-entry.critical { border-left-color: #d32f2f; background: #ffebee; }
+    .violation-entry.serious { border-left-color: #f57c00; background: #fff3e0; }
+    .violation-entry.moderate { border-left-color: #fbc02d; background: #fffde7; }
+    .violation-entry.minor { border-left-color: #0288d1; background: #e3f2fd; }
+    
+    .violation-header {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: flex-start;
+    }
+    
+    .violation-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 4px;
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .violation-badge.critical { background: #d32f2f; }
+    .violation-badge.serious { background: #f57c00; }
+    .violation-badge.moderate { background: #fbc02d; color: #333; }
+    .violation-badge.minor { background: #0288d1; }
+    
+    .violation-title {
+      flex: 1;
+    }
+    
+    .violation-id {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1a1a1a;
+      font-family: 'Monaco', monospace;
+      margin-bottom: 4px;
+    }
+    
+    .violation-desc {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .violation-details {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .detail-section {
+      background: white;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .detail-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    
+    .detail-content {
+      font-size: 13px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      color: #333;
+      word-break: break-all;
+      line-height: 1.5;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 3px;
+      border-left: 2px solid #667eea;
+    }
+    
+    .help-link {
+      margin-top: 10px;
+    }
+    
+    .help-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .help-link a:hover {
+      text-decoration: underline;
+    }
+    
+    .screenshot-section {
+      margin-top: 20px;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 20px;
+    }
+    
+    .screenshot-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    
+    .screenshot-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .footer {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      color: #999;
+      font-size: 13px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .footer-divider {
+      margin: 15px 0;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    @media (max-width: 768px) {
+      .violation-details {
+        grid-template-columns: 1fr;
+      }
+      .page-header {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Accessibility Violations Report</h1>
+      <p class="subtitle">University of Findlay Website - WCAG 2.1 Level AA Compliance</p>
+      <p style="color: #999; font-size: 13px; margin-bottom: 20px;">Generated: 2026-05-05 | Tool: Playwright + axe-core 4.x</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">106</div>
+          <div class="stat-label">URLs Tested</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">98</div>
+          <div class="stat-label">Passed (92.5%)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Failed (7.5%)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">9</div>
+          <div class="stat-label">Violations</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- VIOLATION 1: Homepage - Region -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry moderate">
+            <div class="violation-header">
+              <span class="violation-badge moderate">MODERATE</span>
+              <div class="violation-title">
+                <div class="violation-id">region</div>
+                <div class="violation-desc">Ensure all page content is contained by landmarks</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">.wp-site-blocks > .wp-container-core-group-is-layout-95730b41.has-global-padding.is-layout-constrained</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-95730b41 wp-block-group-is-layout-constrained" style="padding-top:0;padding-bottom:0"&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Wrap content in &lt;main&gt; tag or add role="main"</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/region?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/1_aHR0cHM6Ly9maW5k.png" alt="Homepage region violation" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 2: Education Programs - Scrollable Table -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/education-programs-state-authorizations/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry serious">
+            <div class="violation-header">
+              <span class="violation-badge serious">SERIOUS</span>
+              <div class="violation-title">
+                <div class="violation-id">scrollable-region-focusable</div>
+                <div class="violation-desc">Ensure elements that have scrollable content are accessible by keyboard in Safari</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">.wp-block-table</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;figure class="wp-block-table is-style-findlay-striped" style="line-height:1"&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Add tabindex="0" to scrollable element for keyboard navigation</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/scrollable-region-focusable?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/2_aHR0cHM6Ly9maW5k.png" alt="Education programs scrollable table" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 3: Licensure Programs - Empty Table Header -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/licensure-program-state-authorizations/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry minor">
+            <div class="violation-header">
+              <span class="violation-badge minor">MINOR</span>
+              <div class="violation-title">
+                <div class="violation-id">empty-table-header</div>
+                <div class="violation-desc">Ensure table headers have discernible text</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">tr:nth-child(60) > th</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;th&gt;&lt;br&gt;&lt;br&gt;&lt;/th&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Add meaningful text or use aria-hidden="true" if decorative</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/empty-table-header?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/3_aHR0cHM6Ly9maW5k.png" alt="Licensure programs empty table header" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 4: History Page - Missing Label -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/about/about-uf/history/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry critical">
+            <div class="violation-header">
+              <span class="violation-badge critical">CRITICAL</span>
+              <div class="violation-title">
+                <div class="violation-id">label</div>
+                <div class="violation-desc">Ensure every form element has a label</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">#ba-slider</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;input type="range" min="0" max="100" value="50" class="ba-range-input" id="ba-slider"&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Add &lt;label for="ba-slider"&gt; or use aria-label attribute</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/label?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/4_aHR0cHM6Ly9maW5k.png" alt="History page missing form label" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 5: Academics - Missing iframe Title -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/academics/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry serious">
+            <div class="violation-header">
+              <span class="violation-badge serious">SERIOUS</span>
+              <div class="violation-title">
+                <div class="violation-id">frame-title</div>
+                <div class="violation-desc">Ensure &lt;iframe&gt; and &lt;frame&gt; elements have an accessible name</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">iframe[width="150"]</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;iframe src="https://cdn.yoshki.com/iframe/54732.html" width="150" height="166" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Add title="Description" attribute to the iframe element</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/frame-title?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/5_aHR0cHM6Ly9maW5k.png" alt="Academics page missing iframe title" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 6a & 6b: Program Finder -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/academics/program-finder/</div>
+          </div>
+          <div class="page-badge">2 Violations</div>
+        </div>
+        <div class="violations-container">
+          <!-- Issue 1: Heading Order -->
+          <div class="violation-entry moderate">
+            <div class="violation-header">
+              <span class="violation-badge moderate">MODERATE</span>
+              <div class="violation-title">
+                <div class="violation-id">heading-order</div>
+                <div class="violation-desc">Ensure the order of headings is semantically correct</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">.academic-programs-archive__card:nth-child(1) > .academic-programs-archive__card-title > h4</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;h4&gt;&lt;a href="..."&gt;Nuclear Medicine Technology&lt;/a&gt;&lt;/h4&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Ensure heading levels follow proper hierarchy (h1→h2→h3→h4)</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/heading-order?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+          </div>
+
+          <!-- Issue 2: Landmark Placement -->
+          <div class="violation-entry moderate" style="margin-top: 20px;">
+            <div class="violation-header">
+              <span class="violation-badge moderate">MODERATE</span>
+              <div class="violation-title">
+                <div class="violation-id">landmark-complementary-is-top-level</div>
+                <div class="violation-desc">Ensure the complementary landmark or aside is at top level</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">aside</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">1 element</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;aside class="academic-programs-archive__sidebar" aria-label="Filter Programs"&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Move aside to top level of DOM hierarchy</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/landmark-complementary-is-top-level?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+          </div>
+
+          <div class="screenshot-section" style="margin-top: 20px;">
+            <div class="screenshot-label">📸 EVIDENCE</div>
+            <img src="accessibility_screenshots/6_aHR0cHM6Ly9maW5k.png" alt="Program finder issues" class="screenshot-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 7: Orientation - Color Contrast -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/prepare-for-campus/new-student-orientation/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry serious">
+            <div class="violation-header">
+              <span class="violation-badge serious">SERIOUS</span>
+              <div class="violation-title">
+                <div class="violation-id">color-contrast</div>
+                <div class="violation-desc">Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">#nso-thu > .event-list > .required.event-card:nth-child(3) > .event-body > .badge-req.event-badge</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">4 elements</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;span class="event-badge badge-req"&gt;Required&lt;/span&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Increase contrast ratio to at least 4.5:1 for normal text (WCAG AA)</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/7_aHR0cHM6Ly9maW5k.png" alt="Orientation color contrast issue" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIOLATION 8: Transfer Students - Empty Table Header -->
+      <div class="page-section">
+        <div class="page-header">
+          <div class="page-url">
+            <div class="page-title">❌ Failed Page</div>
+            <div class="page-url-text">https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/be-rewarded/</div>
+          </div>
+          <div class="page-badge">1 Violation</div>
+        </div>
+        <div class="violations-container">
+          <div class="violation-entry minor">
+            <div class="violation-header">
+              <span class="violation-badge minor">MINOR</span>
+              <div class="violation-title">
+                <div class="violation-id">empty-table-header</div>
+                <div class="violation-desc">Ensure table headers have discernible text</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">SELECTOR / TARGET</div>
+                <div class="detail-content">.wp-block-table.is-style-findlay-simple:nth-child(6) > table > thead > tr > th:nth-child(4)</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">AFFECTED ELEMENTS</div>
+                <div class="detail-content">2 elements</div>
+              </div>
+            </div>
+            <div class="violation-details">
+              <div class="detail-section">
+                <div class="detail-label">PROBLEM HTML</div>
+                <div class="detail-content">&lt;th&gt;&lt;/th&gt;</div>
+              </div>
+              <div class="detail-section">
+                <div class="detail-label">HOW TO FIX</div>
+                <div class="detail-content">Add meaningful text or use aria-hidden="true" if decorative</div>
+              </div>
+            </div>
+            <div class="help-link">
+              <a href="https://dequeuniversity.com/rules/axe/4.11/empty-table-header?application=axeAPI" target="_blank">📖 Learn more about this rule →</a>
+            </div>
+            <div class="screenshot-section">
+              <div class="screenshot-label">📸 EVIDENCE</div>
+              <img src="accessibility_screenshots/8_aHR0cHM6Ly9maW5k.png" alt="Transfer students empty table header" class="screenshot-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p><strong>Accessibility Testing Report</strong></p>
+      <p>WCAG 2.1 Level AA Compliance Audit</p>
+      <div class="footer-divider"></div>
+      <p>Generated: May 5, 2026 | Tool: Playwright + axe-core 4.x</p>
+      <p>For questions about these violations, visit <a href="https://dequeuniversity.com/" target="_blank">Deque University</a></p>
+    </footer>
+  </div>
+</body>
+</html>

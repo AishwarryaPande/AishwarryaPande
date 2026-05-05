@@ -1,0 +1,639 @@
+[
+  {
+    "url": "https://findlayedu.wpenginepowered.com/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "description": "Ensure all page content is contained by landmarks",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/region?application=axeAPI",
+        "target": [
+          ".wp-site-blocks > .wp-container-core-group-is-layout-95730b41.has-global-padding.is-layout-constrained"
+        ],
+        "html": "<div class=\"wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-95730b41 wp-block-group-is-layout-constrained\" style=\"padding-top:0;padding-bottom:0\">"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accessibility-statement/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/explore-findlay/city-of-findlay/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/explore-findlay/parking-and-transportation/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/education-programs-state-authorizations/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/scrollable-region-focusable?application=axeAPI",
+        "target": [
+          ".wp-block-table"
+        ],
+        "html": "<figure class=\"wp-block-table is-style-findlay-striped\" style=\"line-height:1\">"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/fast-facts/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/hea-disclosure/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/institutional-research/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/licensure-program-state-authorizations/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "description": "Ensure table headers have discernible text",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/empty-table-header?application=axeAPI",
+        "target": [
+          "tr:nth-child(60) > th"
+        ],
+        "html": "<th><br><br></th>"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/nursing-state-authorizations/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/pharmacy-state-authorizations/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/privacy-policy/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/mission-vision",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "description": "Ensure every form element has a label",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/label?application=axeAPI",
+        "target": [
+          "#ba-slider"
+        ],
+        "html": "<input type=\"range\" min=\"0\" max=\"100\" value=\"50\" class=\"ba-range-input\" id=\"ba-slider\">"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/christian-heritage/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/derrick-the-oiler/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/historical-timeline/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/history-of-uf-and-cggc/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/history/traditions/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/leadership/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/leadership/about-the-president/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/leadership/board-of-trustees/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/about-uf/leadership/cabinet/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "frame-title",
+        "impact": "serious",
+        "description": "Ensure <iframe> and <frame> elements have an accessible name",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/frame-title?application=axeAPI",
+        "target": [
+          "iframe[width=\"150\"]"
+        ],
+        "html": "<iframe src=\"https://cdn.yoshki.com/iframe/54732.html\" width=\"150\" height=\"166\" frameborder=\"0\" allowfullscreen=\"\"></iframe>"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/program-finder/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "description": "Ensure the order of headings is semantically correct",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/heading-order?application=axeAPI",
+        "target": [
+          ".academic-programs-archive__card:nth-child(1) > .academic-programs-archive__card-title > h4"
+        ],
+        "html": "<h4>\n\t\t\t\t\t\t<a href=\"https://findlayedu.wpenginepowered.com/academics/non-degree-programs/nuclear-medicine-technology/\" title=\"Nuclear Medicine Technology\">\n\t\t\t\t\t\t\tNuclear Medicine Technology\t\t\t\t\t\t</a>\n\t\t\t\t\t</h4>"
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "description": "Ensure the complementary landmark or aside is at top level",
+        "nodes": 1,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/landmark-complementary-is-top-level?application=axeAPI",
+        "target": [
+          "aside"
+        ],
+        "html": "<aside class=\"academic-programs-archive__sidebar\" aria-label=\"Filter Programs\">"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/undergraduate/associate-degrees/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/about/explore-findlay/centers-and-institutes/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/academic-resources/core/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/graduate/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/non-degree-programs/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/undergraduate/prime-the-pump/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/academic-experience/research/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/undergraduate/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/requirements-and-deadlines/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/check-application-status/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/administrators/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/ccp-partner-schools/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/current-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/faq/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/forms-resources/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/future-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/college-credit-plus/parents/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/accepted-next-steps/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/graduate/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/graduate/alumni-discount/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/graduate/graduate-assistantships/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/graduate/graduate-orientation/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/graduate/graduate-programs/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/academics/online/masters/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/graduate/weekend-programs/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/admission-criteria-undergraduate-international-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/admitted-international-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/apply-now/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/applying-for-your-f-1-visa/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/arrival-at-the-university-of-findlay/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/arriving-at-the-point-of-entry/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/deferral-form/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/estimated-expenses-for-i-20/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/health-insurance/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/housing/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/address-update/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/change-of-status/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/curricular-practical-training/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/opt-application/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/opt-employer-update-form/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/severe-economic-hardship/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/stem-opt-extension/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/immigration/travel-form/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/international-graduate-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/international-orientation-schedule/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/international-student-graduate-admission-requirements/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/invitation-letter-form/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/recruitment-partners/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/scholarships/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/international-students/waive-english-proficiency-requirements/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/military-services/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/military-services/getting-started/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/military-services/honor-wall/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/military-services/scholarships-and-internships/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/military-services/staff/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/prepare-for-campus/new-student-orientation/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": 4,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=axeAPI",
+        "target": [
+          "#nso-thu > .event-list > .required.event-card:nth-child(3) > .event-body > .badge-req.event-badge"
+        ],
+        "html": "<span class=\"event-badge badge-req\">Required</span>"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/prepare-for-campus/future-oiler-registration/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/special-programs/oiler-early-advantage/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/request-information/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/scholarships-and-financial-aid/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/accepted-next-steps/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/admissions-for-health-professions/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/be-rewarded/",
+    "status": "failed",
+    "violations": [
+      {
+        "id": "empty-table-header",
+        "impact": "minor",
+        "description": "Ensure table headers have discernible text",
+        "nodes": 2,
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/empty-table-header?application=axeAPI",
+        "target": [
+          ".wp-block-table.is-style-findlay-simple:nth-child(6) > table > thead > tr > th:nth-child(4)"
+        ],
+        "html": "<th></th>"
+      }
+    ]
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/transfer-admission-criteria/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/transfer-student-check-list/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/transferology/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/undecided-major/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/accommodations/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/oiler-scholarship/elite/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/oiler-scholarship/leadership/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/oiler-scholarship/",
+    "status": "passed",
+    "violations": []
+  },
+  {
+    "url": "https://findlayedu.wpenginepowered.com/admissions-aid/visit-connect/virtual-tour/",
+    "status": "passed",
+    "violations": []
+  }
+]
