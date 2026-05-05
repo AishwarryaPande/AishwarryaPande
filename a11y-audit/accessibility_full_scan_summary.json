@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-05-05T12:33:10.054Z",
+  "totalUrls": 106,
+  "passed": 98,
+  "failed": 8,
+  "errors": 0,
+  "totalViolations": 9,
+  "rules": [
+    {
+      "id": "region",
+      "impact": "moderate",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/"
+      ]
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/education-programs-state-authorizations/"
+      ]
+    },
+    {
+      "id": "empty-table-header",
+      "impact": "minor",
+      "count": 2,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/about/accreditations/state-authorizations/licensure-program-state-authorizations/",
+        "https://findlayedu.wpenginepowered.com/admissions-aid/transfer-students/be-rewarded/"
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/about/about-uf/history/"
+      ]
+    },
+    {
+      "id": "frame-title",
+      "impact": "serious",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/academics/"
+      ]
+    },
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/academics/program-finder/"
+      ]
+    },
+    {
+      "id": "landmark-complementary-is-top-level",
+      "impact": "moderate",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/academics/program-finder/"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "count": 1,
+      "urls": [
+        "https://findlayedu.wpenginepowered.com/admissions-aid/first-year-students/prepare-for-campus/new-student-orientation/"
+      ]
+    }
+  ]
+}
