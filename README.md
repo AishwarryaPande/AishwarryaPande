@@ -1,83 +1,146 @@
-Markdown
+# GS Playwright QA Suite
 
-# Playwright E2E Testing Repository
-
-> This repository serves as a personal workspace for demonstrating and practicing **End-to-End (E2E) testing** using the **Playwright** framework, primarily leveraging **TypeScript**.
+A Playwright-based QA toolkit for redirect validation, feed testing, and full SEO auditing. The SEO audit runs ~25 checks per URL and outputs an Excel workbook, an HTML report, and a flat issues CSV.
 
 ---
 
-## Project Overview
-
-This project showcases a complete setup for automated web application testing with Playwright. It includes the necessary configuration, example test files, and integration for continuous testing.
-
-### Key Features:
-
-* **Playwright E2E Tests:** Contains test files (`tests/`) to cover various testing scenarios (e.g., UI interactions, data validation).
-* **TypeScript:** All tests and configurations are written using TypeScript for better code quality and scalability.
-* **CI/CD Integration:** Utilizes GitHub Actions for Continuous Integration, ensuring tests automatically run on every code push (see `.github/workflows/playwright.yml`).
-
----
-
-##  Technology Stack
-
-| Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Testing Framework** | [Playwright](https://playwright.dev/) | Automation tool for reliable end-to-end testing. |
-| **Language** | TypeScript | Primary language for writing tests and configuration. |
-| **Package Manager** | npm | Used for managing project dependencies. |
-
----
-
-##  Getting Started (Local Setup)
-
-To run these tests on your local machine, follow these steps:
-
-### Prerequisites
-
-You must have **Node.js** installed on your system.
-
-### Installation
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/AishwaryaPande/AishwaryaPande.git](https://github.com/AishwaryaPande/AishwaryaPande.git)
-    cd AishwaryaPande
-    ```
-
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-    This command installs Playwright and automatically sets up the required browsers (Chromium, Firefox, WebKit).
-
----
-
-##  Running Tests
-
-All tests are configured via `playwright.config.js`.
-
-### 1. Run All Tests
-
-Execute all test files in the `tests/` directory across all configured browsers:
+## Setup
 
 ```bash
-npx playwright test
-2. View the HTML Test Report
-After running your tests, you can open a detailed, interactive HTML report:
+npm install
+npx playwright install
+```
 
-Bash
+---
 
-npx playwright show-report
-3. Run a specific test file or project
-To run tests in only one browser (e.g., Chrome):
+## SEO CSV Audit
 
-Bash
+The main audit. Point it at any site by dropping a CSV in the `input/` folder.
 
-npx playwright test --project=chromium
- Repository Structure
-File/Folder	Purpose
-tests/	Location for all End-to-End test files.
-playwright.config.js	Main configuration file for Playwright.
-.github/workflows/	Contains the GitHub Actions workflow for CI/CD.
-package.json	Lists all project dependencies.
-.env	Used for environment-specific variables (Git should ignore secrets).
+### 1. Prepare your URL list
+
+Create or copy a CSV file into the `input/` folder. The file must have a `url` column as the header:
+
+```
+url
+https://www.yoursite.com/
+https://www.yoursite.com/about/
+https://www.yoursite.com/contact/
+```
+
+- One URL per row
+- Must be absolute URLs starting with `https://`
+- Lines starting with `#` are ignored (use for comments)
+- A second `name` column is optional — shown as a label in the report
+
+**Example — using a dated folder for traceability:**
+```
+input/
+  2026-05-27/
+    final_live_urls.csv   ← source file
+  urls.csv                ← what the test actually reads
+```
+
+Copy your source file to `urls.csv` before running:
+```bash
+cp input/2026-05-27/final_live_urls.csv input/urls.csv
+```
+
+### 2. Run the audit
+
+```bash
+npm run seo:csv
+```
+
+This runs the Playwright test, then automatically generates all three reports. Typical time: **~7 minutes for 950 URLs**.
+
+To adjust concurrency (default 8 — lower if the server rate-limits):
+```bash
+SEO_CONCURRENCY=4 npm run seo:csv   # slower, gentler on the server
+SEO_CONCURRENCY=12 npm run seo:csv  # faster, higher server load
+```
+
+### 3. Output files
+
+All reports are written to `test-results/`:
+
+| File | Description |
+|---|---|
+| `seo-audit-report.xlsx` | **Main deliverable** — 6-sheet Excel workbook |
+| `seo-csv-report.html` | Self-contained HTML report, open in any browser |
+| `seo-csv-issues.csv` | Flat CSV of all fails and warnings for spreadsheet use |
+
+### 4. Excel workbook sheets
+
+| Sheet | Contents |
+|---|---|
+| **Executive Summary** | Stats overview and category breakdown |
+| **Fails** | Every hard-fail check with URL, message and value |
+| **Warnings** | Every warning-level check |
+| **Page Summary** | Per-URL pass / fail / warn counts with status |
+| **Internal Links** | Broken (404/5xx) and redirecting internal links per page |
+| **Action List** | Prioritised fix list auto-generated from audit findings |
+
+---
+
+## What gets checked (per URL)
+
+| Category | Checks |
+|---|---|
+| **security** | HTTPS |
+| **http** | Status code (200 expected) |
+| **redirects** | Whether the URL itself redirects (sitemap URLs should be canonical) |
+| **performance** | Response time ≤ 3000ms |
+| **title** | Presence, length 10–70 chars |
+| **description** | Presence, length 50–160 chars |
+| **canonical** | Presence, single tag, absolute URL, self-referencing |
+| **robots** | No `noindex` in meta robots or `X-Robots-Tag` header |
+| **headings** | Exactly 1 × H1, at least 1 × H2 |
+| **open-graph** | og:title, og:description, og:url, og:type present; og:image (warn) |
+| **structured-data** | JSON-LD block present (warn) |
+| **technical** | Viewport meta, charset meta, `lang` attribute on `<html>` |
+| **accessibility** | Images with missing `alt` attributes (warn) |
+| **international** | Hreflang tags (informational if present) |
+| **links** | Internal links checked for broken (404/5xx) and redirecting (3xx) |
+
+---
+
+## Regenerate reports only (without re-running the audit)
+
+If you already have a `test-results/seo-csv-report.json` from a previous run:
+
+```bash
+npm run report:seo-csv    # regenerate HTML + issues CSV
+npm run report:seo-excel  # regenerate Excel workbook
+```
+
+---
+
+## Other tests
+
+```bash
+npm run test:redirects   # validate redirect rules from data/redirects.csv
+npm run test:seo         # single-URL SEO checks (non-CSV mode)
+npm run test:feeds       # live vs staging feed comparison
+npm run test:report      # open the Playwright HTML report in browser
+```
+
+---
+
+## Troubleshooting
+
+**403 / blocked responses**
+The site's CDN (e.g. Cloudflare) may be rate-limiting or bot-blocking the test runner. Options:
+- Lower concurrency: `SEO_CONCURRENCY=4`
+- Ask the site's developer to whitelist the test machine's public IP at the CDN level
+- Run from a different network
+
+**Large sites taking too long**
+Increase concurrency carefully: `SEO_CONCURRENCY=12`. Each page also checks up to 5 internal links sequentially, so total time scales with unique uncached links found.
+
+**Reports not generating**
+Run the audit first — the report scripts require `test-results/seo-csv-report.json` to exist:
+```bash
+npm run test:seo-csv   # generate the JSON
+npm run report:seo-excel  # then generate Excel
+```

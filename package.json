@@ -1,17 +1,23 @@
 {
-  "name": "my-playwright-project",
+  "name": "gs-playwright-redirects",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "devDependencies": {
-    "@playwright/test": "^1.50.1",
-    "@types/node": "^22.13.1"
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:redirects": "playwright test tests/redirects.spec.ts",
+    "test:seo": "playwright test tests/seo.spec.ts",
+    "test:seo-csv": "playwright test tests/seo-csv.spec.ts",
+    "test:feeds": "playwright test tests/feeds.spec.ts",
+    "test:report": "playwright show-report",
+    "report:seo-csv": "node scripts/seo-csv-report.js",
+    "report:seo-excel": "node scripts/seo-excel-report.js",
+    "seo:csv": "playwright test tests/seo-csv.spec.ts && node scripts/seo-csv-report.js && node scripts/seo-excel-report.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
   },
-  "dependencies": {
-    "dotenv": "^16.4.7"
+  "devDependencies": {
+    "@playwright/test": "^1.44.1",
+    "@types/node": "^22.10.1",
+    "typescript": "^5.5.4",
+    "xlsx": "^0.18.5"
   }
 }
